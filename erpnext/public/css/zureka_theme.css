@@ -162,7 +162,7 @@ header.navbar,
 }
 
 .navbar *:not(input):not(textarea):not(.awesomplete *):not(.dropdown-menu):not(.dropdown-menu *):not(.popover):not(.popover *),
-.page-head *:not(.btn-primary):not(.primary-action):not(.btn-primary *):not(.primary-action *):not(.dropdown-menu):not(.dropdown-menu *),
+.page-head *:not(.btn):not(.btn *):not(button):not(button *):not(.dropdown-menu):not(.dropdown-menu *),
 .layout-side-section *:not(.sidebar-item-icon):not(.sidebar-item-icon *):not(.active-sidebar):not(.active-sidebar *):not(.selected):not(.selected *):not(:hover),
 .list-sidebar *:not(.icon):not(.icon *),
 .form-sidebar *:not(.icon):not(.icon *),
@@ -252,32 +252,39 @@ header.navbar {
 	color: #f3f5f9 !important;
 }
 
+.page-head .btn,
+.page-head button,
 .page-head .btn-default,
 .page-head .btn-secondary,
-.page-head .custom-btn-group .btn {
-	background-color: var(--zureka-navy-light) !important;
-	border-color: var(--zureka-gold-border) !important;
-	color: #f3f5f9 !important;
-}
-
-.page-head .btn-default *,
-.page-head .btn-secondary *,
-.page-head .custom-btn-group .btn * {
-	color: #f3f5f9 !important;
-	stroke: #f3f5f9 !important;
-}
-
+.page-head .custom-btn-group .btn,
+.page-head .icon-btn,
 .page-head .btn-primary,
 .page-head .primary-action {
 	background-color: var(--zureka-gold) !important;
 	border-color: var(--zureka-gold) !important;
 	color: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+	font-weight: 600 !important;
 }
 
+.page-head .btn *,
+.page-head button *,
+.page-head .btn-default *,
+.page-head .btn-secondary *,
+.page-head .custom-btn-group .btn *,
+.page-head .icon-btn *,
 .page-head .btn-primary *,
 .page-head .primary-action * {
 	color: var(--zureka-navy) !important;
 	stroke: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+}
+
+.page-head .btn:hover,
+.page-head button:hover {
+	background-color: var(--zureka-gold-soft) !important;
+	border-color: var(--zureka-gold-soft) !important;
+	color: var(--zureka-navy) !important;
 }
 
 .page-title .title-text,
