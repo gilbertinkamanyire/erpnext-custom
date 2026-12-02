@@ -538,8 +538,7 @@ h1, h2, h3, h4, h5, h6,
 
 /* Main Content Highlights (cards, shortcuts, onboarding, pills) */
 .shortcut-widget-box:hover,
-.onboarding-widget-box .onboarding-step.active,
-.onboarding-widget-box .onboarding-step:hover,
+.onboarding-widget-box .onboarding-step:not(.is-open):hover,
 .widget.links-widget-box .link-item:hover,
 .filter-pill:hover,
 .es-pill:hover {
@@ -549,8 +548,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .shortcut-widget-box:hover *,
-.onboarding-widget-box .onboarding-step.active *,
-.onboarding-widget-box .onboarding-step:hover *,
+.onboarding-widget-box .onboarding-step:not(.is-open):hover *,
 .widget.links-widget-box .link-item:hover *,
 .filter-pill:hover *,
 .es-pill:hover * {
@@ -558,11 +556,40 @@ h1, h2, h3, h4, h5, h6,
 	stroke: var(--zureka-navy) !important;
 }
 
+.onboarding-widget-box .onboarding-step.is-open {
+	background-color: rgba(201, 162, 63, 0.14) !important;
+	border-left: 3px solid var(--zureka-gold) !important;
+	border-radius: 8px !important;
+}
+
+.onboarding-widget-box .btn-primary,
+.onboarding-widget-box .es-button--primary,
+.onboarding-widget-box [data-variant="solid"],
+.btn-dark,
+.btn-secondary-dark {
+	background-color: var(--zureka-navy) !important;
+	border-color: var(--zureka-navy) !important;
+	color: #ffffff !important;
+	--icon-stroke: #ffffff !important;
+}
+
+.onboarding-widget-box .btn-primary *,
+.onboarding-widget-box .es-button--primary *,
+.onboarding-widget-box [data-variant="solid"] *,
+.btn-dark *,
+.btn-secondary-dark * {
+	color: #ffffff !important;
+	stroke: #ffffff !important;
+	--icon-stroke: #ffffff !important;
+}
+
 /* Pop-up Notifications, Toasts & Tooltips — White text on Navy */
 #alert-container .alert,
 .desk-alert,
+.alert.desk-alert,
 .toast,
-.tooltip-inner {
+.tooltip-inner,
+.popover.dark {
 	background-color: var(--zureka-navy) !important;
 	border: 1px solid var(--zureka-gold) !important;
 	color: #ffffff !important;
@@ -570,9 +597,12 @@ h1, h2, h3, h4, h5, h6,
 
 #alert-container .alert *,
 .desk-alert *,
+.alert.desk-alert *,
 .toast *,
-.tooltip-inner * {
+.tooltip-inner *,
+.popover.dark * {
 	color: #ffffff !important;
+	stroke: #ffffff !important;
 }
 
 .btn-default,
