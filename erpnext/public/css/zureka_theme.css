@@ -161,8 +161,8 @@ header.navbar,
 	color: #ffffff !important;
 }
 
-.navbar *:not(input):not(textarea):not(.awesomplete *),
-.page-head *:not(.btn-primary):not(.primary-action):not(.btn-primary *):not(.primary-action *):not(.dropdown-menu *),
+.navbar *:not(input):not(textarea):not(.awesomplete *):not(.dropdown-menu):not(.dropdown-menu *):not(.popover):not(.popover *),
+.page-head *:not(.btn-primary):not(.primary-action):not(.btn-primary *):not(.primary-action *):not(.dropdown-menu):not(.dropdown-menu *),
 .layout-side-section *:not(.sidebar-item-icon):not(.sidebar-item-icon *):not(.active-sidebar):not(.active-sidebar *):not(.selected):not(.selected *):not(:hover),
 .list-sidebar *:not(.icon):not(.icon *),
 .form-sidebar *:not(.icon):not(.icon *),
@@ -603,6 +603,59 @@ h1, h2, h3, h4, h5, h6,
 .popover.dark * {
 	color: #ffffff !important;
 	stroke: #ffffff !important;
+}
+
+/* Pop-down Menus, Notification Dropdowns & Popovers — Crisp Navy text on White, Gold on hover */
+.dropdown-menu,
+.navbar .dropdown-menu,
+.page-head .dropdown-menu,
+.notifications-list,
+.popover:not(.dark),
+.popover-body,
+.awesomplete > ul {
+	background-color: #ffffff !important;
+	border: 1px solid var(--zureka-gold-border) !important;
+	color: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+}
+
+.dropdown-menu *,
+.navbar .dropdown-menu *,
+.page-head .dropdown-menu *,
+.notifications-list *,
+.popover:not(.dark) *,
+.popover-body *,
+.awesomplete > ul * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+}
+
+.dropdown-menu .text-muted,
+.notifications-list .text-muted,
+.notifications-list .notification-timestamp {
+	color: var(--zureka-navy-muted) !important;
+}
+
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item.active,
+.notifications-list .recent-item:hover,
+.notifications-list .notification-item:hover,
+.awesomplete > ul > li:hover,
+.awesomplete > ul > li[aria-selected="true"] {
+	background-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.dropdown-menu .dropdown-item:hover *,
+.dropdown-menu .dropdown-item:focus *,
+.dropdown-menu .dropdown-item.active *,
+.notifications-list .recent-item:hover *,
+.notifications-list .notification-item:hover *,
+.awesomplete > ul > li:hover *,
+.awesomplete > ul > li[aria-selected="true"] * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
 }
 
 .btn-default,
