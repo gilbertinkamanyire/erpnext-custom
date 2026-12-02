@@ -507,18 +507,21 @@ h1, h2, h3, h4, h5, h6,
 	font-weight: 600 !important;
 }
 
-/* Buttons */
+/* Buttons — white text on Navy/Blue buttons */
 .btn-primary,
 .btn-primary:focus,
 .btn-primary-dark,
 .btn-primary-dark:focus,
 .es-button--primary,
 .primary-action,
-.badge-primary {
-	background-color: var(--zureka-gold) !important;
-	border-color: var(--zureka-gold) !important;
-	color: var(--zureka-navy) !important;
-	--icon-stroke: var(--zureka-navy) !important;
+.next-btn,
+.btn-dark,
+.btn-secondary-dark,
+[data-variant="solid"] {
+	background-color: var(--zureka-navy) !important;
+	border-color: var(--zureka-navy) !important;
+	color: #ffffff !important;
+	--icon-stroke: #ffffff !important;
 	font-weight: 600 !important;
 }
 
@@ -526,10 +529,13 @@ h1, h2, h3, h4, h5, h6,
 .btn-primary-dark *,
 .es-button--primary *,
 .primary-action *,
-.badge-primary * {
-	color: var(--zureka-navy) !important;
-	stroke: var(--zureka-navy) !important;
-	--icon-stroke: var(--zureka-navy) !important;
+.next-btn *,
+.btn-dark *,
+.btn-secondary-dark *,
+[data-variant="solid"] * {
+	color: #ffffff !important;
+	stroke: #ffffff !important;
+	--icon-stroke: #ffffff !important;
 }
 
 .btn-primary:hover,
@@ -537,9 +543,21 @@ h1, h2, h3, h4, h5, h6,
 .btn-primary-dark:hover,
 .btn-primary-dark:active,
 .es-button--primary:hover,
-.primary-action:hover {
-	background-color: var(--zureka-gold-soft) !important;
+.primary-action:hover,
+.next-btn:hover {
+	background-color: var(--zureka-navy-light) !important;
 	border-color: var(--zureka-gold) !important;
+	color: #ffffff !important;
+}
+
+.badge-primary {
+	background-color: var(--zureka-gold) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+	font-weight: 600 !important;
+}
+
+.badge-primary * {
 	color: var(--zureka-navy) !important;
 }
 
