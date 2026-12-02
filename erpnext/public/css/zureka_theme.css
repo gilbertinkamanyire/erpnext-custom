@@ -1,0 +1,650 @@
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+	--zureka-navy-deep: #0b1322;
+	--zureka-navy: #111c30;
+	--zureka-navy-light: #1e2f4f;
+	--zureka-navy-muted: #4a5a75;
+	--zureka-gold: #c9a23f;
+	--zureka-gold-hover: #d8b454;
+	--zureka-gold-soft: #f2d06b;
+	--zureka-gold-tint: #faf6ea;
+	--zureka-bg: #f8f9fb;
+	--zureka-surface: #ffffff;
+	--zureka-border: rgba(17, 28, 48, 0.14);
+	--zureka-gold-border: rgba(201, 162, 63, 0.45);
+
+	/* Frappe grayscale & semantic tokens — Zureka Navy text on clean white content */
+	--gray-900: #111c30;
+	--gray-800: #1b2a4a;
+	--gray-700: #2c3e5e;
+	--gray-600: #4a5a75;
+	--gray-500: #64748b;
+	--gray-400: #94a3b8;
+	--gray-300: #cbd5e1;
+	--gray-200: #e2e8f0;
+	--gray-100: #f1f5f9;
+	--gray-50: #f8f9fb;
+	--dark: #111c30;
+
+	/* Frappe v16+ surface, ink & sidebar tokens */
+	--desk-sidebar-bg: var(--zureka-navy);
+	--sidebar-select-color: var(--zureka-gold);
+	--surface-white: #ffffff;
+	--surface-gray-1: #f8f9fb;
+	--surface-gray-2: #f1f5f9;
+	--surface-gray-3: #e2e8f0;
+	--ink-gray-9: #111c30;
+	--ink-gray-8: #1b2a4a;
+	--ink-gray-7: #2c3e5e;
+	--ink-gray-6: #4a5a75;
+	--ink-gray-5: #64748b;
+	--outline-gray-1: #e2e8f0;
+	--outline-gray-2: #cbd5e1;
+
+	--primary: var(--zureka-gold);
+	--primary-color: var(--zureka-gold);
+	--btn-primary: var(--zureka-gold);
+	--bg-color: var(--zureka-bg);
+	--fg-color: var(--zureka-surface);
+	--card-bg: var(--zureka-surface);
+	--modal-bg: var(--zureka-surface);
+	--popover-bg: var(--zureka-surface);
+	--subtle-fg: #f1f5f9;
+	--subtle-accent: var(--zureka-gold-tint);
+	--control-bg: #ffffff;
+	--control-bg-on-gray: #ffffff;
+	--disabled-control-bg: #f1f5f9;
+	--text-color: var(--zureka-navy);
+	--text-muted: var(--zureka-navy-muted);
+	--text-light: var(--zureka-navy-muted);
+	--heading-color: var(--zureka-navy);
+	--border-color: var(--zureka-border);
+	--dark-border-color: var(--zureka-border);
+	--table-border-color: var(--zureka-border);
+	--text-on-blue: var(--zureka-navy);
+	--bg-blue: var(--zureka-gold-tint);
+	--blue-500: var(--zureka-gold);
+	--blue-600: var(--zureka-gold-hover);
+	--blue-100: rgba(201, 162, 63, 0.24);
+	--blue-50: rgba(201, 162, 63, 0.14);
+	--highlight-color: var(--zureka-gold);
+	--highlight-shadow: 0 0 0 2px rgba(201, 162, 63, 0.45);
+	--focus-default: rgba(201, 162, 63, 0.45);
+	--icon-stroke: var(--zureka-navy);
+	--icon-fill: transparent;
+}
+
+/* Golden text selection & highlight */
+::selection,
+::-moz-selection {
+	background-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+}
+
+/* Main Content Space — Clean White/Off-White (no blue background) */
+html,
+body,
+.main-section,
+.page-container,
+.page-body,
+.layout-main,
+.content.page-container {
+	background-color: var(--zureka-bg) !important;
+	color: var(--zureka-navy) !important;
+}
+
+body,
+p,
+span,
+div,
+label,
+li,
+td,
+th,
+dt,
+dd,
+small,
+strong,
+b,
+em,
+.control-label,
+.control-value,
+.like-disabled-input,
+.list-row,
+.list-row-col,
+.list-subject,
+.list-subject a,
+.dropdown-item,
+.form-text,
+.help-box,
+.ql-editor,
+.frappe-control,
+.awesomplete > ul > li,
+.dt-cell__content,
+.dt-header .dt-cell__content,
+.workspace-title,
+.widget-head .widget-title,
+.shortcut-widget-box .widget-title,
+.number-card .number-label {
+	color: var(--zureka-navy);
+}
+
+.text-muted,
+.small.text-muted,
+.list-row-head,
+.text-secondary {
+	color: var(--zureka-navy-muted) !important;
+}
+
+/* Ensure any word on a blue/navy background is crisp white */
+.navbar,
+header.navbar,
+.page-head,
+.page-head-content,
+.layout-side-section,
+.desk-sidebar,
+.body-sidebar-container,
+.body-sidebar,
+.list-sidebar,
+.form-sidebar,
+.overlay-sidebar,
+.search-dialog .search-sidebar,
+.bg-primary,
+.bg-info,
+.badge-info,
+.btn-secondary-dark,
+#alert-container .alert,
+.desk-alert,
+.toast,
+.tooltip-inner {
+	color: #ffffff !important;
+}
+
+.navbar *:not(input):not(textarea):not(.awesomplete *),
+.page-head *:not(.btn-primary):not(.primary-action):not(.btn-primary *):not(.primary-action *):not(.dropdown-menu *),
+.layout-side-section *:not(.sidebar-item-icon):not(.sidebar-item-icon *):not(.active-sidebar):not(.active-sidebar *):not(.selected):not(.selected *):not(:hover),
+.list-sidebar *:not(.icon):not(.icon *),
+.form-sidebar *:not(.icon):not(.icon *),
+.bg-primary *,
+.bg-info *,
+.badge-info *,
+.btn-secondary-dark * {
+	color: #ffffff !important;
+}
+
+/* Navbar — Zureka Navy + Gold */
+.navbar,
+header.navbar {
+	background-color: var(--zureka-navy) !important;
+	border-bottom: 2px solid var(--zureka-gold) !important;
+	--icon-stroke: #f3f5f9;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .btn-reset,
+.navbar .icon,
+.navbar-nav .nav-link,
+.navbar-breadcrumbs a {
+	color: #f3f5f9 !important;
+	--icon-stroke: #f3f5f9;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover,
+.navbar-breadcrumbs a:hover {
+	color: var(--zureka-gold-soft) !important;
+}
+
+.navbar .app-logo,
+.navbar-brand img,
+.body-sidebar .sidebar-header,
+.body-sidebar .sidebar-header *,
+.body-sidebar .sidebar-header .app-logo,
+.body-sidebar .sidebar-header img,
+.body-sidebar .app-switcher-logo,
+.body-sidebar .app-switcher-menu,
+.body-sidebar .header-logo {
+	border-radius: 8px;
+	padding: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+/* Page Head, Cards, Tables & Menus — Clean White with Gold accents */
+.page-head,
+.frappe-card,
+.widget,
+.layout-main-section,
+.form-section,
+.list-row-container,
+.list-row-head,
+.frappe-list,
+.modal-content,
+.dropdown-menu,
+.awesomplete > ul,
+.datatable,
+.dt-scrollable,
+.dt-header,
+.dt-row,
+.dt-cell {
+	background-color: var(--zureka-surface) !important;
+	color: var(--zureka-navy) !important;
+	border-color: var(--zureka-border) !important;
+}
+
+.page-head,
+.page-head-content {
+	background-color: var(--zureka-navy) !important;
+	color: #f3f5f9 !important;
+	border-bottom: 2px solid var(--zureka-gold) !important;
+	--icon-stroke: #f3f5f9;
+}
+
+.page-head .page-title .title-text,
+.page-head .title-area *,
+.page-head h1,
+.page-head h2,
+.page-head h3 {
+	color: #f3f5f9 !important;
+}
+
+.page-head .btn-default,
+.page-head .btn-secondary,
+.page-head .custom-btn-group .btn {
+	background-color: var(--zureka-navy-light) !important;
+	border-color: var(--zureka-gold-border) !important;
+	color: #f3f5f9 !important;
+}
+
+.page-head .btn-default *,
+.page-head .btn-secondary *,
+.page-head .custom-btn-group .btn * {
+	color: #f3f5f9 !important;
+	stroke: #f3f5f9 !important;
+}
+
+.page-head .btn-primary,
+.page-head .primary-action {
+	background-color: var(--zureka-gold) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.page-head .btn-primary *,
+.page-head .primary-action * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+}
+
+.page-title .title-text,
+h1, h2, h3, h4, h5, h6,
+.section-head,
+.widget-title {
+	color: var(--zureka-navy);
+}
+
+/* Unified Golden Highlights (Zureka Navy text on Gold) */
+.list-row:hover,
+.list-row.selected,
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active,
+.awesomplete > ul > li:hover,
+.awesomplete > ul > li[aria-selected="true"],
+.dt-row:hover .dt-cell,
+.dt-cell--highlight,
+.nav-tabs .nav-link.active,
+.nav-pills .nav-link.active,
+.page-item.active .page-link {
+	background-color: var(--zureka-gold) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+	font-weight: 600 !important;
+}
+
+.list-row:hover *,
+.list-row.selected *,
+.dropdown-item:hover *,
+.dropdown-item:focus *,
+.dropdown-item.active *,
+.awesomplete > ul > li:hover *,
+.awesomplete > ul > li[aria-selected="true"] *,
+.dt-row:hover .dt-cell *,
+.dt-cell--highlight *,
+.nav-tabs .nav-link.active *,
+.nav-pills .nav-link.active *,
+.page-item.active .page-link * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+}
+
+/* All Sidebars — Zureka Navy + Gold icon badges & highlights */
+.layout-side-section,
+.desk-sidebar,
+.body-sidebar-container,
+.body-sidebar,
+.list-sidebar,
+.form-sidebar,
+.overlay-sidebar,
+.search-dialog .search-sidebar {
+	background-color: var(--zureka-navy) !important;
+	color: #f3f5f9 !important;
+	border-right: 1px solid rgba(201, 162, 63, 0.35) !important;
+	--icon-stroke: var(--zureka-gold-soft);
+}
+
+.layout-side-section *,
+.list-sidebar *,
+.form-sidebar *,
+.overlay-sidebar * {
+	color: #f3f5f9;
+}
+
+.layout-side-section .sidebar-label,
+.layout-side-section .sidebar-section a,
+.list-sidebar .sidebar-section a,
+.form-sidebar .sidebar-section a,
+.desk-sidebar .standard-sidebar-item,
+.layout-side-section .sidebar-menu a,
+.body-sidebar .standard-sidebar-item .item-anchor,
+.body-sidebar .sidebar-item-label,
+.body-sidebar .sidebar-item-icon {
+	color: #f3f5f9 !important;
+}
+
+.body-sidebar .standard-sidebar-item .sidebar-item-icon,
+.desk-sidebar .standard-sidebar-item .sidebar-item-icon,
+.layout-side-section .sidebar-section .icon,
+.list-sidebar .icon,
+.form-sidebar .icon,
+.overlay-sidebar .icon {
+	background-color: rgba(201, 162, 63, 0.14) !important;
+	border: 1px solid rgba(201, 162, 63, 0.35) !important;
+	color: var(--zureka-gold-soft) !important;
+	--icon-stroke: var(--zureka-gold-soft) !important;
+	border-radius: 7px !important;
+	width: 26px !important;
+	height: 26px !important;
+	min-width: 26px !important;
+	padding: 4px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+.body-sidebar .standard-sidebar-item .sidebar-item-icon svg,
+.desk-sidebar .standard-sidebar-item .sidebar-item-icon svg,
+.body-sidebar .standard-sidebar-item .sidebar-item-icon .icon,
+.desk-sidebar .standard-sidebar-item .sidebar-item-icon .icon,
+.layout-side-section .sidebar-section .icon use,
+.list-sidebar .icon use,
+.form-sidebar .icon use,
+.overlay-sidebar .icon use {
+	color: var(--zureka-gold-soft) !important;
+	stroke: var(--zureka-gold-soft) !important;
+	--icon-stroke: var(--zureka-gold-soft) !important;
+}
+
+.body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon,
+.body-sidebar .standard-sidebar-item.selected .sidebar-item-icon,
+.body-sidebar .standard-sidebar-item:hover .sidebar-item-icon,
+.desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon,
+.desk-sidebar .standard-sidebar-item:hover .sidebar-item-icon {
+	background-color: transparent !important;
+	border-color: transparent !important;
+	color: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+}
+
+.layout-side-section .form-control,
+.list-sidebar .form-control,
+.form-sidebar .form-control {
+	background-color: var(--zureka-navy-light) !important;
+	border-color: var(--zureka-gold-border) !important;
+	color: #f3f5f9 !important;
+}
+
+/* Leftmost Dock Rail */
+.dock {
+	--dock-bg: var(--zureka-navy) !important;
+	--dock-ink: var(--zureka-gold-soft) !important;
+	--dock-ink-hover: var(--zureka-navy) !important;
+	--dock-ink-active: var(--zureka-navy) !important;
+	background-color: var(--zureka-navy) !important;
+	border-right: 1px solid rgba(201, 162, 63, 0.35) !important;
+}
+
+.dock .dock-logo,
+.dock .dock-logo *,
+.dock .header-logo,
+.dock .header-logo .icon-container {
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.dock .dock-item {
+	background-color: rgba(201, 162, 63, 0.14) !important;
+	border: 1px solid rgba(201, 162, 63, 0.35) !important;
+	color: var(--zureka-gold-soft) !important;
+	--icon-stroke: var(--zureka-gold-soft) !important;
+	border-radius: 8px !important;
+}
+
+.dock .dock-item svg,
+.dock .dock-item .icon {
+	color: var(--zureka-gold-soft) !important;
+	stroke: var(--zureka-gold-soft) !important;
+	--icon-stroke: var(--zureka-gold-soft) !important;
+}
+
+.dock .dock-item:hover,
+.dock .dock-item.active,
+.dock .dock-item.is-active {
+	background-color: var(--zureka-gold) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+}
+
+.dock .dock-item:hover svg,
+.dock .dock-item.active svg,
+.dock .dock-item.is-active svg,
+.dock .dock-item:hover .icon,
+.dock .dock-item.active .icon,
+.dock .dock-item.is-active .icon {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+}
+
+.dock .avatar,
+.dock .avatar .standard-image,
+.dock .dock-item .avatar,
+.dock .dock-item .avatar .standard-image {
+	background-color: var(--zureka-navy-light) !important;
+	color: var(--zureka-gold-soft) !important;
+	border: 1px solid var(--zureka-gold) !important;
+	border-radius: 50% !important;
+}
+
+.desk-sidebar .standard-sidebar-item.selected,
+.desk-sidebar .standard-sidebar-item.active,
+.desk-sidebar .standard-sidebar-item:hover,
+.body-sidebar .standard-sidebar-item.active-sidebar,
+.body-sidebar .standard-sidebar-item.active-sidebar .item-anchor,
+.body-sidebar .standard-sidebar-item.selected,
+.body-sidebar .standard-sidebar-item.selected .item-anchor,
+.body-sidebar .standard-sidebar-item:hover,
+.body-sidebar .standard-sidebar-item:hover .item-anchor,
+.layout-side-section .sidebar-menu .selected {
+	background-color: var(--zureka-gold) !important;
+	border-radius: 8px !important;
+	color: var(--zureka-navy) !important;
+}
+
+.body-sidebar .standard-sidebar-item.active-sidebar *,
+.body-sidebar .standard-sidebar-item.selected *,
+.body-sidebar .standard-sidebar-item:hover *,
+.desk-sidebar .standard-sidebar-item.selected *,
+.desk-sidebar .standard-sidebar-item.active *,
+.desk-sidebar .standard-sidebar-item:hover * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+	font-weight: 600 !important;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-primary:focus,
+.btn-primary-dark,
+.btn-primary-dark:focus,
+.es-button--primary,
+.primary-action,
+.badge-primary {
+	background-color: var(--zureka-gold) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+	font-weight: 600 !important;
+}
+
+.btn-primary *,
+.btn-primary-dark *,
+.es-button--primary *,
+.primary-action *,
+.badge-primary * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+	--icon-stroke: var(--zureka-navy) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary-dark:hover,
+.btn-primary-dark:active,
+.es-button--primary:hover,
+.primary-action:hover {
+	background-color: var(--zureka-gold-soft) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+}
+
+/* Main Content Highlights (cards, shortcuts, onboarding, pills) */
+.shortcut-widget-box:hover,
+.onboarding-widget-box .onboarding-step.active,
+.onboarding-widget-box .onboarding-step:hover,
+.widget.links-widget-box .link-item:hover,
+.filter-pill:hover,
+.es-pill:hover {
+	background-color: var(--zureka-gold) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.shortcut-widget-box:hover *,
+.onboarding-widget-box .onboarding-step.active *,
+.onboarding-widget-box .onboarding-step:hover *,
+.widget.links-widget-box .link-item:hover *,
+.filter-pill:hover *,
+.es-pill:hover * {
+	color: var(--zureka-navy) !important;
+	stroke: var(--zureka-navy) !important;
+}
+
+/* Pop-up Notifications, Toasts & Tooltips — White text on Navy */
+#alert-container .alert,
+.desk-alert,
+.toast,
+.tooltip-inner {
+	background-color: var(--zureka-navy) !important;
+	border: 1px solid var(--zureka-gold) !important;
+	color: #ffffff !important;
+}
+
+#alert-container .alert *,
+.desk-alert *,
+.toast *,
+.tooltip-inner * {
+	color: #ffffff !important;
+}
+
+.btn-default,
+.btn-secondary {
+	background-color: #ffffff !important;
+	border-color: var(--zureka-border) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.btn-default:hover,
+.btn-secondary:hover {
+	background-color: var(--zureka-gold-tint) !important;
+	border-color: var(--zureka-gold) !important;
+	color: var(--zureka-navy) !important;
+}
+
+/* Inputs & Controls */
+.form-control,
+.input-with-feedback,
+select.form-control,
+textarea.form-control {
+	background-color: #ffffff !important;
+	border-color: var(--zureka-border) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.navbar .search-bar .form-control {
+	background-color: var(--zureka-navy-light) !important;
+	border-color: var(--zureka-gold-border) !important;
+	color: #f3f5f9 !important;
+}
+
+.navbar .search-bar .form-control::placeholder {
+	color: #c7d2e5 !important;
+}
+
+.form-control:focus,
+.input-with-feedback:focus {
+	border-color: var(--zureka-gold) !important;
+	box-shadow: 0 0 0 2px rgba(201, 162, 63, 0.3) !important;
+}
+
+/* Links & Icons */
+a {
+	color: var(--zureka-navy);
+}
+
+a:hover {
+	color: #9e7a1f;
+}
+
+.icon {
+	stroke: currentColor;
+}
+
+/* Login Page */
+body.frappe-login,
+.for-login {
+	background: var(--zureka-bg) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.for-login .page-card,
+.page-card {
+	background-color: #ffffff !important;
+	border: 1px solid var(--zureka-border) !important;
+	border-top: 4px solid var(--zureka-gold) !important;
+	box-shadow: 0 12px 32px rgba(17, 28, 48, 0.1) !important;
+	color: var(--zureka-navy) !important;
+}
+
+.page-card-head .app-logo,
+.for-login .page-card-head img {
+	border-radius: 10px;
+}

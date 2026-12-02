@@ -1,19 +1,19 @@
 app_name = "erpnext"
-app_title = "ERPNext"
+app_title = "Zureka"
 app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = """ERP made simple"""
 app_icon = "fa fa-th"
-app_color = "#e74c3c"
+app_color = "#111C30"
 app_email = "hello@frappe.io"
 app_license = "GNU General Public License (v3)"
 source_link = "https://github.com/frappe/erpnext"
-app_logo_url = "/assets/erpnext/images/erpnext-logo.svg"
+app_logo_url = "/assets/erpnext/images/zureka-logo.png"
 app_home = "/desk/home"
 
 add_to_apps_screen = [
 	{
 		"name": app_name,
-		"logo": "/assets/erpnext/images/erpnext-logo.svg",
+		"logo": "/assets/erpnext/images/zureka-logo.png",
 		"title": app_title,
 		"route": app_home,
 		"setup_wizard_text": "Let's give your business a home.",
@@ -48,8 +48,8 @@ code_only_modules = {
 develop_version = "17.x.x-develop"
 
 app_include_js = "erpnext.bundle.js"
-app_include_css = "erpnext.bundle.css"
-web_include_css = "erpnext-web.bundle.css"
+app_include_css = ["erpnext.bundle.css", "/assets/erpnext/css/zureka_theme.css"]
+web_include_css = ["erpnext-web.bundle.css", "/assets/erpnext/css/zureka_theme.css"]
 email_css = "email_erpnext.bundle.css"
 
 app_include_icons = [
@@ -108,6 +108,8 @@ after_install = "erpnext.setup.install.after_install"
 after_app_install = "erpnext.setup.install.after_app_install"
 after_app_uninstall = "erpnext.setup.install.after_app_uninstall"
 after_migrate = "erpnext.setup.doctype.territory.territory.restrict_customer_territory_permissions"
+send_sms = "erpnext.communication.pandora_sms.send_sms"
+override_email_send = "erpnext.communication.mailjet_email.send_email"
 
 # patches that must stop the migration when they fail, even with `bench migrate --skip-failing`
 never_skip_patches = [
