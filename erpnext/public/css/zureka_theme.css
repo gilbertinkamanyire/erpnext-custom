@@ -757,6 +757,122 @@ body.frappe-login,
 	border-radius: 10px;
 }
 
+/* ==========================================================================
+   Mobile & Tablet Responsiveness
+   ========================================================================== */
+@media (max-width: 991.98px) {
+	html,
+	body,
+	.main-section,
+	.page-container,
+	.page-body,
+	.layout-main {
+		max-width: 100vw !important;
+		overflow-x: hidden !important;
+	}
+
+	.layout-main-section-wrapper,
+	.layout-main-section {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	.body-sidebar-container.expanded .body-sidebar,
+	.overlay-sidebar {
+		max-width: 85vw !important;
+	}
+}
+
+@media (max-width: 767.98px) {
+	/* Upper bar wrapping & touch-friendly buttons */
+	.page-head,
+	.page-head-content {
+		height: auto !important;
+		min-height: 52px !important;
+		padding-top: 8px !important;
+		padding-bottom: 8px !important;
+	}
+
+	.page-head .row,
+	.page-head .flex,
+	.page-head .page-actions {
+		flex-wrap: wrap !important;
+		gap: 6px !important;
+	}
+
+	.page-head .page-title {
+		max-width: 100% !important;
+		margin-bottom: 4px !important;
+	}
+
+	.page-head .btn,
+	.page-head button {
+		min-height: 36px !important;
+		padding: 6px 10px !important;
+		font-size: 13px !important;
+	}
+
+	/* Navbar & Pop-down menus within viewport */
+	.navbar .search-bar {
+		max-width: 160px !important;
+	}
+
+	.dropdown-menu,
+	.navbar .dropdown-menu,
+	.notifications-list,
+	.popover {
+		max-width: calc(100vw - 24px) !important;
+		width: auto !important;
+	}
+
+	/* Stack form columns & workspace grids cleanly */
+	.form-section .form-column,
+	.section-body .form-column {
+		flex: 0 0 100% !important;
+		max-width: 100% !important;
+		padding-inline: 8px !important;
+	}
+
+	.widget-group .widget-group-body,
+	.ce-block .row {
+		grid-template-columns: 1fr !important;
+	}
+
+	.onboarding-widget-box .onboarding-step {
+		grid-template-columns: 1fr !important;
+	}
+
+	/* Horizontal scroll inside tables & lists instead of breaking page width */
+	.datatable,
+	.dt-scrollable,
+	.frappe-list,
+	.form-grid,
+	.grid-body,
+	.table-responsive {
+		max-width: 100% !important;
+		overflow-x: auto !important;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.list-row-container .list-row {
+		min-width: 540px;
+	}
+
+	/* Modals & Login card */
+	.modal-dialog {
+		margin: 10px auto !important;
+		max-width: calc(100vw - 20px) !important;
+	}
+
+	.for-login .page-card,
+	.page-card {
+		width: calc(100vw - 32px) !important;
+		max-width: 420px !important;
+		margin: 16px auto !important;
+		padding: 20px 16px !important;
+	}
+}
+
 @media (max-width: 767px) {
 	.page-head-content {
 		flex-wrap: wrap;
