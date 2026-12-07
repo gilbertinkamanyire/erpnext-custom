@@ -332,7 +332,7 @@ def seed_demo_data() -> dict:
 						"<p><a href='/app' style='color:#c9a23f;'>ERP Desk</a> | "
 						"<a href='/hrms' style='color:#c9a23f;'>HR Portal</a> | "
 						"<a href='/helpdesk' style='color:#c9a23f;'>Helpdesk</a> | "
-						"<a href='/builder' style='color:#c9a23f;'>Builder CMS</a></p>"
+						"<a href='/crm' style='color:#c9a23f;'>CRM</a></p>"
 						"</section>"
 					),
 				}

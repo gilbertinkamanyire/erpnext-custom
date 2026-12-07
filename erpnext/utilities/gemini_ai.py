@@ -66,8 +66,10 @@ SYSTEM_DOCTYPES: list[tuple[str, list[str]]] = [
 	# Frappe Helpdesk (helpdesk)
 	("HD Ticket", ["name", "subject", "status", "priority", "ticket_type", "raised_by"]),
 	("HD Team", ["name", "team_name"]),
-	# Frappe Builder / CMS (builder)
-	("Builder Page", ["name", "page_title", "route", "published"]),
+	# Frappe CRM (crm)
+	("CRM Lead", ["name", "lead_name", "organization", "status", "email", "mobile_no"]),
+	("CRM Deal", ["name", "organization", "deal_value", "status"]),
+	("CRM Organization", ["name", "organization_name", "industry", "website"]),
 	("Web Page", ["name", "title", "route", "published"]),
 	("Opportunity", ["name", "party_name", "opportunity_amount", "status"]),
 ]
