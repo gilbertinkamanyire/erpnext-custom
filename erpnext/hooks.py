@@ -47,7 +47,7 @@ code_only_modules = {
 
 develop_version = "17.x.x-develop"
 
-app_include_js = "erpnext.bundle.js"
+app_include_js = ["erpnext.bundle.js", "/assets/erpnext/js/zureka_ai.js"]
 app_include_css = ["erpnext.bundle.css", "/assets/erpnext/css/zureka_theme.css"]
 web_include_css = ["erpnext-web.bundle.css", "/assets/erpnext/css/zureka_theme.css"]
 email_css = "email_erpnext.bundle.css"
