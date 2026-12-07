@@ -989,3 +989,70 @@ body.frappe-login,
 		max-height: calc(100vh - 0.5rem);
 	}
 }
+
+/* =========================================================
+ * Zureka Unified Theme across HR (hrms), Helpdesk, Builder CMS & Portal
+ * ========================================================= */
+:root {
+	--zureka-navy: #111c30;
+	--zureka-navy-deep: #0b1322;
+	--zureka-gold: #c9a23f;
+	--zureka-gold-soft: rgba(201, 162, 63, 0.16);
+	--primary: #111c30;
+	--ink-blue: #111c30;
+}
+
+/* Shared Web / Portal / CMS Header & Buttons */
+.web-footer,
+.navbar-light.bg-white,
+header.navbar {
+	border-bottom: 2px solid var(--zureka-gold) !important;
+}
+
+.btn-primary,
+button[data-variant="solid"],
+.frappe-ui-btn-solid {
+	background-color: var(--zureka-navy) !important;
+	border-color: var(--zureka-navy) !important;
+	color: #ffffff !important;
+}
+
+.btn-primary:hover,
+button[data-variant="solid"]:hover {
+	background-color: var(--zureka-navy-deep) !important;
+	border-color: var(--zureka-gold) !important;
+}
+
+/* Frappe UI SPAs (HRMS PWA, Helpdesk, Builder) */
+.hrms-sidebar,
+[data-app="helpdesk"] aside,
+[data-app="builder"] aside,
+.hd-sidebar {
+	background-color: var(--zureka-navy) !important;
+	color: #f8fafc !important;
+	border-right: 1px solid rgba(201, 162, 63, 0.35) !important;
+}
+
+.hd-sidebar a,
+[data-app="helpdesk"] aside a,
+.hrms-sidebar a {
+	color: #e2e8f0 !important;
+}
+
+.hd-sidebar a[aria-current="page"],
+[data-app="helpdesk"] aside a[aria-current="page"],
+.hrms-sidebar a.router-link-active {
+	background-color: var(--zureka-gold-soft) !important;
+	color: #f4d57b !important;
+	border-left: 3px solid var(--zureka-gold) !important;
+}
+
+/* Mobile-safe containers across HR, Helpdesk, and CMS */
+@media (max-width: 767.98px) {
+	ion-app,
+	#app,
+	.builder-canvas-wrapper {
+		max-width: 100vw !important;
+		overflow-x: hidden !important;
+	}
+}

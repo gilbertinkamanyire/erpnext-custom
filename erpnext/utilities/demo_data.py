@@ -258,6 +258,87 @@ def seed_demo_data() -> dict:
 				}
 			).insert(ignore_permissions=True)
 
+	# Frappe HR (hrms) demo records if installed
+	if frappe.db.exists("DocType", "Attendance"):
+		for emp in employees[:4]:
+			if not frappe.db.exists("Attendance", {"employee": emp, "attendance_date": today()}):
+				try:
+					att = frappe.get_doc(
+						{
+							"doctype": "Attendance",
+							"employee": emp,
+							"attendance_date": today(),
+							"status": "Present",
+							"company": company,
+						}
+					)
+					att.insert(ignore_permissions=True)
+					att.submit()
+				except Exception:
+					pass
+
+	if frappe.db.exists("DocType", "Leave Application"):
+		leave_type = frappe.db.get_value("Leave Type", {}, "name")
+		if leave_type and employees and not frappe.db.exists("Leave Application", {"employee": employees[0]}):
+			try:
+				frappe.get_doc(
+					{
+						"doctype": "Leave Application",
+						"employee": employees[0],
+						"company": company,
+						"leave_type": leave_type,
+						"from_date": add_days(today(), 10),
+						"to_date": add_days(today(), 12),
+						"description": "Scheduled annual leave",
+					}
+				).insert(ignore_permissions=True)
+			except Exception:
+				pass
+
+	# Frappe Helpdesk (helpdesk) demo tickets if installed
+	if frappe.db.exists("DocType", "HD Ticket"):
+		for subj, desc in [
+			("Onboarding support for new POS terminals", "Customer requests assistance configuring 5 POS terminals."),
+			("Invoice PDF branding alignment", "Check Zureka Navy & Gold header on printed Sales Invoices."),
+		]:
+			if not frappe.db.exists("HD Ticket", {"subject": subj}):
+				try:
+					frappe.get_doc(
+						{
+							"doctype": "HD Ticket",
+							"subject": subj,
+							"description": desc,
+							"raised_by": "info@zurekasolutions.com",
+						}
+					).insert(ignore_permissions=True)
+				except Exception:
+					pass
+
+	# Frappe Builder / CMS demo web page if installed
+	if frappe.db.exists("DocType", "Web Page") and not frappe.db.exists("Web Page", {"route": "zureka-hub"}):
+		try:
+			frappe.get_doc(
+				{
+					"doctype": "Web Page",
+					"title": "Zureka Axis Hub",
+					"route": "zureka-hub",
+					"published": 1,
+					"content_type": "HTML",
+					"main_section_html": (
+						"<section style='padding:32px;background:#111c30;color:#fff;border-radius:12px;'>"
+						"<h1 style='color:#c9a23f;'>Zureka Solutions Limited — Unified Axis</h1>"
+						"<p>Connected ERPNext, Frappe HR, Helpdesk, and Builder CMS.</p>"
+						"<p><a href='/app' style='color:#c9a23f;'>ERP Desk</a> | "
+						"<a href='/hrms' style='color:#c9a23f;'>HR Portal</a> | "
+						"<a href='/helpdesk' style='color:#c9a23f;'>Helpdesk</a> | "
+						"<a href='/builder' style='color:#c9a23f;'>Builder CMS</a></p>"
+						"</section>"
+					),
+				}
+			).insert(ignore_permissions=True)
+		except Exception:
+			pass
+
 	frappe.db.commit()
 	return {
 		"company": company,
