@@ -259,7 +259,7 @@ def seed_demo_data() -> dict:
 			).insert(ignore_permissions=True)
 
 	# Frappe HR (hrms) demo records if installed
-	emp_ids = [e.name if hasattr(e, "name") else e for e in employees]
+	emp_ids = frappe.get_all("Employee", filters={"company": company}, pluck="name", limit=6)
 	if frappe.db.exists("DocType", "Attendance"):
 		for emp_id in emp_ids[:4]:
 			if not frappe.db.exists("Attendance", {"employee": emp_id, "attendance_date": today()}):
