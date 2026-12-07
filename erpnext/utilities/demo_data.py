@@ -259,14 +259,15 @@ def seed_demo_data() -> dict:
 			).insert(ignore_permissions=True)
 
 	# Frappe HR (hrms) demo records if installed
+	emp_ids = [e.name if hasattr(e, "name") else e for e in employees]
 	if frappe.db.exists("DocType", "Attendance"):
-		for emp in employees[:4]:
-			if not frappe.db.exists("Attendance", {"employee": emp, "attendance_date": today()}):
+		for emp_id in emp_ids[:4]:
+			if not frappe.db.exists("Attendance", {"employee": emp_id, "attendance_date": today()}):
 				try:
 					att = frappe.get_doc(
 						{
 							"doctype": "Attendance",
-							"employee": emp,
+							"employee": emp_id,
 							"attendance_date": today(),
 							"status": "Present",
 							"company": company,
@@ -279,12 +280,12 @@ def seed_demo_data() -> dict:
 
 	if frappe.db.exists("DocType", "Leave Application"):
 		leave_type = frappe.db.get_value("Leave Type", {}, "name")
-		if leave_type and employees and not frappe.db.exists("Leave Application", {"employee": employees[0]}):
+		if leave_type and emp_ids and not frappe.db.exists("Leave Application", {"employee": emp_ids[0]}):
 			try:
 				frappe.get_doc(
 					{
 						"doctype": "Leave Application",
-						"employee": employees[0],
+						"employee": emp_ids[0],
 						"company": company,
 						"leave_type": leave_type,
 						"from_date": add_days(today(), 10),
