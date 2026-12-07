@@ -6,9 +6,9 @@ import requests
 from frappe import _
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_GEMINI_MODEL = "gemma-4-31b-it"
-FALLBACK_GEMMA_MODELS = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
-REQUEST_TIMEOUT = 45
+DEFAULT_GEMINI_MODEL = "gemma-4-26b-a4b-it"
+FALLBACK_GEMMA_MODELS = ["gemma-4-26b-a4b-it", "gemma-4-31b-it"]
+REQUEST_TIMEOUT = 35
 
 SYSTEM_DOCTYPES: list[tuple[str, list[str]]] = [
 	("Company", ["name", "abbr", "default_currency", "country"]),
@@ -226,7 +226,7 @@ def analyze(
 				params={"key": api_key},
 				json={
 					"contents": [{"role": "user", "parts": [{"text": user_payload}]}],
-					"generationConfig": {"temperature": 0.2},
+					"generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048},
 				},
 				timeout=REQUEST_TIMEOUT,
 			)
@@ -239,8 +239,7 @@ def analyze(
 			break
 		except requests.RequestException as exc:
 			last_error = str(exc)
-			if candidate_model == models_to_try[-1]:
-				raise
+			continue
 
 	if data is None:
 		frappe.throw(
