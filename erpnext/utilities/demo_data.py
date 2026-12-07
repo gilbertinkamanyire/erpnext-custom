@@ -199,6 +199,7 @@ def seed_demo_data() -> dict:
 					"doctype": "Sales Invoice",
 					"customer": cust,
 					"company": company,
+					"set_posting_time": 1,
 					"posting_date": add_days(today(), -days_ago),
 					"due_date": add_days(today(), -days_ago + 14),
 					"items": [{"item_code": item_code, "qty": qty, "rate": rate}],
