@@ -23,6 +23,16 @@
 				"Analyze stock levels, warehouse valuation, reorder risks, and open Purchase Orders.",
 		},
 		{
+			label: "HR & Workforce",
+			prompt:
+				"Analyze Employees, Departments, Leave Applications, Attendance, Salary Slips, and Expense Claims across HR.",
+		},
+		{
+			label: "Helpdesk & Support",
+			prompt:
+				"Analyze HD Tickets, Issues, SLAs, open support priorities, and customer bottlenecks.",
+		},
+		{
 			label: "Sales & CRM Pipeline",
 			prompt:
 				"Analyze Leads, Opportunities, Quotations, Sales Orders, and top customers with conversion recommendations.",
@@ -31,7 +41,7 @@
 
 	function openZurekaAIDialog() {
 		if (!isAdmin()) {
-			frappe.msgprint(__("Only Administrator can access Zureka Gemini AI."));
+			frappe.msgprint(__("Only Administrator can access Zureka Gemma 4 AI."));
 			return;
 		}
 
@@ -43,7 +53,7 @@
 				const doctypes = ["", ...(overview.doctypes || [])];
 
 				const dialog = new frappe.ui.Dialog({
-					title: __("Zureka Gemini AI — Executive & Departmental Analysis"),
+					title: __("Zureka Gemma 4 AI — Executive & Departmental Analysis"),
 					size: "extra-large",
 					fields: [
 						{
@@ -73,7 +83,7 @@
 						{
 							fieldtype: "Small Text",
 							fieldname: "prompt",
-							label: __("Prompt / Question for Gemini AI"),
+							label: __("Prompt / Question for Gemma 4 AI"),
 							reqd: 1,
 							default: QUICK_PROMPTS[0].prompt,
 						},
@@ -87,7 +97,7 @@
 						const resultWrap = dialog.fields_dict.result_html.$wrapper;
 						resultWrap.html(
 							`<div style="padding:16px;border:1px solid rgba(201,162,63,0.45);border-radius:8px;background:#faf6ea;color:#111c30;">
-								<strong>Analyzing live system &amp; departmental data with Gemini (${frappe.utils.escape_html(overview.model || "gemini")})...</strong>
+								<strong>Analyzing live system &amp; departmental data with Gemma 4 (${frappe.utils.escape_html(overview.model || "gemma-4-31b-it")})...</strong>
 							</div>`
 						);
 						frappe.call({

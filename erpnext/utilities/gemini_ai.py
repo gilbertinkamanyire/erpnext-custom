@@ -6,7 +6,8 @@ import requests
 from frappe import _
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemma-4-31b-it"
+FALLBACK_GEMMA_MODELS = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
 REQUEST_TIMEOUT = 45
 
 SYSTEM_DOCTYPES: list[tuple[str, list[str]]] = [
@@ -53,6 +54,21 @@ SYSTEM_DOCTYPES: list[tuple[str, list[str]]] = [
 	("Task", ["name", "subject", "project", "department", "status", "priority", "exp_end_date"]),
 	("Issue", ["name", "subject", "customer", "status", "priority"]),
 	("Lead", ["name", "lead_name", "company_name", "status", "source"]),
+	# Frappe HR (hrms)
+	(
+		"Leave Application",
+		["name", "employee_name", "leave_type", "from_date", "to_date", "status", "department"],
+	),
+	("Attendance", ["name", "employee_name", "attendance_date", "status", "department"]),
+	("Salary Slip", ["name", "employee_name", "posting_date", "net_pay", "status", "department"]),
+	("Job Opening", ["name", "job_title", "department", "status"]),
+	("Expense Claim", ["name", "employee_name", "posting_date", "total_claimed_amount", "status"]),
+	# Frappe Helpdesk (helpdesk)
+	("HD Ticket", ["name", "subject", "status", "priority", "ticket_type", "raised_by"]),
+	("HD Team", ["name", "team_name"]),
+	# Frappe Builder / CMS (builder)
+	("Builder Page", ["name", "page_title", "route", "published"]),
+	("Web Page", ["name", "title", "route", "published"]),
 	("Opportunity", ["name", "party_name", "opportunity_amount", "status"]),
 ]
 
@@ -190,36 +206,57 @@ def analyze(
 	)
 
 	user_payload = (
+		f"{system_instruction}\n\n"
 		f"Administrator Prompt: {clean_prompt}\n"
 		f"Department Scope: {department}\n"
 		f"Focus DocType: {doctype or 'All'}\n\n"
 		f"Live System Data (JSON):\n{json.dumps(context, default=str)}"
 	)
 
-	url = f"{GEMINI_API_BASE}/{model}:generateContent"
-	response = requests.post(
-		url,
-		params={"key": api_key},
-		json={
-			"systemInstruction": {"parts": [{"text": system_instruction}]},
-			"contents": [{"role": "user", "parts": [{"text": user_payload}]}],
-			"generationConfig": {"temperature": 0.2},
-		},
-		timeout=REQUEST_TIMEOUT,
-	)
-	response.raise_for_status()
-	data = response.json()
+	models_to_try = [model] + [m for m in FALLBACK_GEMMA_MODELS if m != model]
+	data = None
+	used_model = model
+	last_error = None
+
+	for candidate_model in models_to_try:
+		url = f"{GEMINI_API_BASE}/{candidate_model}:generateContent"
+		try:
+			response = requests.post(
+				url,
+				params={"key": api_key},
+				json={
+					"contents": [{"role": "user", "parts": [{"text": user_payload}]}],
+					"generationConfig": {"temperature": 0.2},
+				},
+				timeout=REQUEST_TIMEOUT,
+			)
+			if response.status_code in (429, 503):
+				last_error = f"{response.status_code} {response.reason}"
+				continue
+			response.raise_for_status()
+			data = response.json()
+			used_model = candidate_model
+			break
+		except requests.RequestException as exc:
+			last_error = str(exc)
+			if candidate_model == models_to_try[-1]:
+				raise
+
+	if data is None:
+		frappe.throw(
+			_("Gemma AI service is temporarily unavailable: {0}").format(last_error or "Unknown error")
+		)
 
 	candidates = data.get("candidates") or []
 	parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
 	analysis_text = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
 	if not analysis_text:
-		frappe.throw(_("Gemini returned an empty response"))
+		frappe.throw(_("Gemma returned an empty response"))
 
 	return {
 		"analysis": analysis_text,
 		"department": department,
 		"doctype": doctype or "",
-		"model": model,
+		"model": used_model,
 		"counts": context["system_counts"],
 	}
