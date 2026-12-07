@@ -7,7 +7,7 @@ from frappe import _
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 DEFAULT_GEMINI_MODEL = "gemma-4-26b-a4b-it"
-FALLBACK_GEMMA_MODELS = ["gemma-4-26b-a4b-it", "gemma-4-31b-it"]
+FALLBACK_GEMMA_MODELS = ["gemma-4-26b-a4b-it", "gemma-4-31b-it", "gemini-3.5-flash-lite"]
 REQUEST_TIMEOUT = 35
 
 SYSTEM_DOCTYPES: list[tuple[str, list[str]]] = [
