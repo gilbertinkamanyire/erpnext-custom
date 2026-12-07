@@ -27,6 +27,7 @@ class TestGeminiAI(IntegrationTestCase):
 	def test_missing_api_key_fails_before_request(self):
 		with (
 			patch.dict(os.environ, {"GEMINI_API_KEY": ""}),
+			patch.dict(frappe.conf, {"gemini_api_key": ""}),
 			patch("erpnext.utilities.gemini_ai.requests.post") as post,
 		):
 			with self.assertRaises(frappe.ValidationError):
