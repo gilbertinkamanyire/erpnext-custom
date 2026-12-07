@@ -123,7 +123,7 @@
 							error: () => {
 								resultWrap.html(
 									`<div style="padding:12px;border-radius:8px;background:#fff1f2;color:#9f1239;border:1px solid #fda4af;">
-										Failed to run Gemini AI analysis. Check server logs or GEMINI_API_KEY.
+										Failed to run Gemma 4 AI analysis. Check server logs or GEMINI_API_KEY.
 									</div>`
 								);
 							},
@@ -151,22 +151,76 @@
 
 	function injectAdminButton() {
 		if (!isAdmin()) return;
-		if (document.getElementById("zureka-ai-nav-btn")) return;
-		const navRight = document.querySelector(".navbar .navbar-nav:last-child, header.navbar .navbar-collapse .navbar-nav");
-		if (!navRight) return;
 
-		const li = document.createElement("li");
-		li.className = "nav-item";
-		li.innerHTML = `<button id="zureka-ai-nav-btn" type="button" class="btn btn-xs" style="margin:6px 8px;background:#c9a23f;color:#111c30;font-weight:700;border-radius:6px;padding:5px 10px;border:none;">Zureka AI</button>`;
-		li.querySelector("button").addEventListener("click", openZurekaAIDialog);
-		navRight.prepend(li);
+		if (!document.getElementById("zureka-ai-nav-btn")) {
+			const navRight = document.querySelector(
+				"header.navbar .navbar-nav:last-child, header.navbar .navbar-collapse .navbar-nav, .navbar .navbar-nav:last-child"
+			);
+			if (navRight) {
+				const li = document.createElement("li");
+				li.className = "nav-item";
+				li.innerHTML = `<button id="zureka-ai-nav-btn" type="button" class="btn btn-xs" style="margin:6px 8px;background:#c9a23f;color:#111c30;font-weight:700;border-radius:6px;padding:5px 12px;border:1px solid #111c30;cursor:pointer;">Ask AI</button>`;
+				li.querySelector("button").addEventListener("click", openZurekaAIDialog);
+				navRight.prepend(li);
+			}
+		}
+
+		// User profile dropdown link for Administrator
+		const userMenu = document.querySelector("#toolbar-user, .dropdown-navbar-user .dropdown-menu");
+		if (userMenu && !document.getElementById("zureka-ai-user-link")) {
+			const link = document.createElement("a");
+			link.id = "zureka-ai-user-link";
+			link.className = "dropdown-item";
+			link.href = "#";
+			link.style.cssText = "font-weight:700;color:#111c30;background:rgba(201,162,63,0.16);";
+			link.textContent = __("Ask AI (Gemma 4)");
+			link.addEventListener("click", (e) => {
+				e.preventDefault();
+				openZurekaAIDialog();
+			});
+			userMenu.prepend(link);
+		}
+
+		// Persistent floating Gemma 4 AI button visible only to Administrator
+		if (!document.getElementById("zureka-ai-fab")) {
+			const fab = document.createElement("button");
+			fab.id = "zureka-ai-fab";
+			fab.type = "button";
+			fab.textContent = "Ask AI";
+			fab.title = __("Ask AI — Zureka Gemma 4 Analyst (Ctrl+Shift+A)");
+			fab.style.cssText = [
+				"position:fixed",
+				"bottom:20px",
+				"right:20px",
+				"z-index:1050",
+				"background:#111c30",
+				"color:#c9a23f",
+				"border:2px solid #c9a23f",
+				"border-radius:999px",
+				"padding:10px 18px",
+				"font-weight:700",
+				"font-size:13px",
+				"box-shadow:0 6px 18px rgba(17,28,48,0.28)",
+				"cursor:pointer",
+			].join(";");
+			fab.addEventListener("click", openZurekaAIDialog);
+			document.body.appendChild(fab);
+		}
 	}
+
+	window.zurekaOpenGemmaAI = openZurekaAIDialog;
 
 	$(document).on("toolbar_setup app_ready page-change", () => {
 		if (isAdmin()) {
 			injectAdminButton();
 		}
 	});
+
+	setTimeout(() => {
+		if (isAdmin()) {
+			injectAdminButton();
+		}
+	}, 1200);
 
 	if (frappe.ui?.keys) {
 		frappe.ui.keys.add_shortcut({
