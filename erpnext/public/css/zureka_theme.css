@@ -1138,3 +1138,54 @@ button[data-variant="solid"] span,
 .desk-sidebar .sidebar-item-icon svg {
 	stroke: #ffffff;
 }
+
+/* Setup wizard "Get Started" & all solid/navy buttons: guarantee pure white text & icon */
+.setup-intro__start,
+.setup-intro__start *,
+button.setup-intro__start,
+button.setup-intro__start *,
+.es-button--solid,
+.es-button--solid *,
+.es-button--primary,
+.es-button--primary *,
+.btn-solid,
+.btn-solid *,
+[data-variant="solid"],
+[data-variant="solid"] *,
+button[data-variant="solid"],
+button[data-variant="solid"] *,
+.btn-primary,
+.btn-primary *,
+.btn-dark,
+.btn-dark *,
+.primary-action,
+.primary-action *,
+.bg-gray-900,
+.bg-gray-900 *,
+.bg-surface-gray-7,
+.bg-surface-gray-7 * {
+	color: #ffffff !important;
+	-webkit-text-fill-color: #ffffff !important;
+	--ink-white: #ffffff !important;
+	--icon-stroke: #ffffff !important;
+}
+
+.setup-intro__start,
+button.setup-intro__start,
+.es-button--solid,
+.es-button--primary,
+.btn-solid,
+[data-variant="solid"] {
+	background-color: var(--zureka-navy) !important;
+	border-color: var(--zureka-navy) !important;
+}
+
+.setup-intro__start svg,
+.setup-intro__start svg *,
+.es-button--solid svg,
+.es-button--solid svg *,
+[data-variant="solid"] svg,
+[data-variant="solid"] svg * {
+	stroke: #ffffff !important;
+	color: #ffffff !important;
+}
