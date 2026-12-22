@@ -1064,3 +1064,77 @@ button[data-variant="solid"]:hover {
 .desktop-icon[data-name="Frappe"] {
 	display: none !important;
 }
+
+/* =========================================================
+ * Ensure crisp WHITE text on every Zureka navy / blue background
+ * ========================================================= */
+.btn-primary,
+.btn-primary span,
+.btn-primary a,
+.btn-primary p,
+.btn-primary div,
+button[data-variant="solid"],
+button[data-variant="solid"] span,
+.frappe-ui-btn-solid,
+.frappe-ui-btn-solid span,
+.bg-primary,
+.bg-primary p,
+.bg-primary span,
+.bg-primary a,
+.bg-primary div,
+.bg-primary li,
+.bg-primary label,
+.bg-blue,
+.bg-blue p,
+.bg-blue span,
+.bg-blue a,
+.bg-navy,
+.bg-navy p,
+.bg-navy span,
+.bg-navy a,
+.badge-primary,
+.label-primary,
+.pill.active,
+.indicator-pill.blue,
+.body-sidebar a,
+.body-sidebar .sidebar-item-label,
+.body-sidebar .item-anchor,
+.desk-sidebar a,
+.desk-sidebar .sidebar-item-label,
+.hrms-sidebar a,
+.hrms-sidebar span,
+.hrms-sidebar div,
+.hd-sidebar a,
+.hd-sidebar span,
+[data-app="helpdesk"] aside a,
+[data-app="crm"] aside a,
+[style*="background:#111c30"],
+[style*="background: #111c30"],
+[style*="background-color:#111c30"],
+[style*="background-color: #111c30"],
+[style*="background:#111C30"],
+[style*="background: #111C30"],
+[style*="background-color:#111C30"],
+[style*="background-color: #111C30"],
+[style*="rgb(17, 28, 48)"],
+[style*="background:#111c30"] p,
+[style*="background: #111c30"] p,
+[style*="background-color:#111c30"] p,
+[style*="background-color: #111c30"] p,
+[style*="background:#111c30"] span,
+[style*="background: #111c30"] span,
+[style*="background:#111c30"] li,
+[style*="background: #111c30"] li,
+[style*="background:#111c30"] div,
+[style*="background: #111c30"] div {
+	color: #ffffff !important;
+}
+
+/* Keep SVG icons on blue/navy buttons & sidebars crisp white */
+.btn-primary svg,
+.btn-primary svg *,
+.bg-primary svg,
+.body-sidebar .sidebar-item-icon svg,
+.desk-sidebar .sidebar-item-icon svg {
+	stroke: #ffffff;
+}

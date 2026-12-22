@@ -236,7 +236,7 @@
 				"right:20px",
 				"z-index:1050",
 				"background:#111c30",
-				"color:#c9a23f",
+				"color:#ffffff",
 				"border:2px solid #c9a23f",
 				"border-radius:999px",
 				"padding:10px 18px",
