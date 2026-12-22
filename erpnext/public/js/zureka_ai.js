@@ -95,11 +95,18 @@
 					primary_action_label: __("Run AI Analysis"),
 					primary_action: (values) => {
 						const resultWrap = dialog.fields_dict.result_html.$wrapper;
+						const scrollToResult = () => {
+							const target = resultWrap[0];
+							if (target && typeof target.scrollIntoView === "function") {
+								target.scrollIntoView({ behavior: "smooth", block: "start" });
+							}
+						};
 						resultWrap.html(
-							`<div style="padding:16px;border:1px solid rgba(201,162,63,0.45);border-radius:8px;background:#faf6ea;color:#111c30;">
-								<strong>Analyzing live system &amp; departmental data with Gemma 4 (${frappe.utils.escape_html(overview.model || "gemma-4-31b-it")})...</strong>
+							`<div style="margin-top:10px;padding:16px;border:1px solid rgba(201,162,63,0.45);border-radius:8px;background:#faf6ea;color:#111c30;">
+								<strong>Analyzing live system &amp; departmental data with Gemma 4 (${frappe.utils.escape_html(overview.model || "gemma-4-26b-a4b-it")})...</strong>
 							</div>`
 						);
+						scrollToResult();
 						frappe.call({
 							method: "erpnext.utilities.gemini_ai.analyze",
 							args: {
@@ -111,25 +118,60 @@
 								const text = res.message?.analysis || "";
 								const rendered = frappe.markdown ? frappe.markdown(text) : frappe.utils.escape_html(text).replace(/\n/g, "<br>");
 								resultWrap.html(
-									`<div style="padding:18px;border:1px solid #c9a23f;border-left:4px solid #c9a23f;border-radius:8px;background:#ffffff;color:#111c30;max-height:420px;overflow-y:auto;">
-										<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid rgba(17,28,48,0.12);padding-bottom:8px;">
-											<span style="font-weight:700;color:#111c30;">Zureka AI Report — ${frappe.utils.escape_html(values.department || "All Departments")}</span>
-											<span style="font-size:12px;color:#4a5a75;">Model: ${frappe.utils.escape_html(res.message?.model || "")}</span>
+									`<div id="zureka-ai-answer-card" style="margin-top:10px;padding:20px;border:1px solid #c9a23f;border-left:4px solid #c9a23f;border-radius:8px;background:#ffffff;color:#111c30;line-height:1.6;">
+										<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid rgba(17,28,48,0.12);padding-bottom:8px;">
+											<span style="font-weight:700;color:#111c30;">Zureka AI Answer — ${frappe.utils.escape_html(values.department || "All Departments")}</span>
+											<div style="display:flex;align-items:center;gap:8px;">
+												<span style="font-size:12px;color:#4a5a75;">Model: ${frappe.utils.escape_html(res.message?.model || "")}</span>
+												<button type="button" class="btn btn-xs btn-default" id="zureka-ai-fullscreen-btn" style="border:1px solid #c9a23f;color:#111c30;">${__("Full Screen")}</button>
+											</div>
 										</div>
-										<div class="zureka-ai-markdown">${rendered}</div>
+										<div class="zureka-ai-markdown" style="font-size:14px;">${rendered}</div>
 									</div>`
 								);
+								const modalDialog = dialog.$wrapper.find(".modal-dialog");
+								const modalContent = dialog.$wrapper.find(".modal-content");
+								const fsBtn = resultWrap.find("#zureka-ai-fullscreen-btn");
+								fsBtn.on("click", () => {
+									const isFs = modalDialog.hasClass("zureka-ai-fullscreen");
+									if (isFs) {
+										modalDialog.removeClass("zureka-ai-fullscreen").css({
+											width: "",
+											"max-width": "",
+											margin: "",
+											height: "",
+										});
+										modalContent.css({ "min-height": "", "border-radius": "" });
+										fsBtn.text(__("Full Screen"));
+									} else {
+										modalDialog.addClass("zureka-ai-fullscreen").css({
+											width: "100vw",
+											"max-width": "100vw",
+											margin: "0",
+											height: "auto",
+										});
+										modalContent.css({ "min-height": "100vh", "border-radius": "0" });
+										fsBtn.text(__("Exit Full Screen"));
+									}
+									scrollToResult();
+								});
+								setTimeout(scrollToResult, 50);
 							},
 							error: () => {
 								resultWrap.html(
-									`<div style="padding:12px;border-radius:8px;background:#fff1f2;color:#9f1239;border:1px solid #fda4af;">
+									`<div style="margin-top:10px;padding:12px;border-radius:8px;background:#fff1f2;color:#9f1239;border:1px solid #fda4af;">
 										Failed to run Gemma 4 AI analysis. Check server logs or GEMINI_API_KEY.
 									</div>`
 								);
+								scrollToResult();
 							},
 						});
 					},
 				});
+
+				// Allow the dialog and answer to scroll seamlessly across the whole screen
+				dialog.$wrapper.css({ "overflow-y": "auto" });
+				dialog.$wrapper.find(".modal-body").css({ "max-height": "none", "overflow-y": "visible" });
 
 				const quickWrap = dialog.fields_dict.quick_prompts_html.$wrapper;
 				const buttonsHtml = QUICK_PROMPTS.map(
@@ -210,13 +252,35 @@
 
 	window.zurekaOpenGemmaAI = openZurekaAIDialog;
 
+	function hideFrappeFromAppsDisplay() {
+		if (frappe.boot && Array.isArray(frappe.boot.app_data)) {
+			frappe.boot.app_data = frappe.boot.app_data.filter((a) => a && a.app_name !== "frappe");
+		}
+		if (frappe.boot && Array.isArray(frappe.boot.apps_data)) {
+			frappe.boot.apps_data = frappe.boot.apps_data.filter((a) => a && a.name !== "frappe");
+		}
+		if (frappe.utils && typeof frappe.utils.get_apps_screen_apps === "function" && !frappe.utils.__zurekaFilteredFrappe) {
+			const orig = frappe.utils.get_apps_screen_apps.bind(frappe.utils);
+			frappe.utils.get_apps_screen_apps = (...args) =>
+				(orig(...args) || []).filter((a) => a && a.name !== "frappe" && a.app_name !== "frappe");
+			frappe.utils.__zurekaFilteredFrappe = true;
+		}
+		document.querySelectorAll('[data-app="frappe"], [data-app-name="frappe"], .app-item[data-name="frappe"], .desktop-icon[data-name="Frappe"]').forEach((el) => {
+			el.style.display = "none";
+		});
+	}
+
+	hideFrappeFromAppsDisplay();
+
 	$(document).on("toolbar_setup app_ready page-change", () => {
+		hideFrappeFromAppsDisplay();
 		if (isAdmin()) {
 			injectAdminButton();
 		}
 	});
 
 	setTimeout(() => {
+		hideFrappeFromAppsDisplay();
 		if (isAdmin()) {
 			injectAdminButton();
 		}
@@ -228,7 +292,7 @@
 			action: () => {
 				if (isAdmin()) openZurekaAIDialog();
 			},
-			description: __("Open Zureka Gemini AI Analysis (Administrator Only)"),
+			description: __("Ask AI — Zureka Gemma 4 Analysis (Administrator Only)"),
 		});
 	}
 

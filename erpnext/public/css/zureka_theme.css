@@ -1056,3 +1056,11 @@ button[data-variant="solid"]:hover {
 		overflow-x: hidden !important;
 	}
 }
+
+/* Hide Frappe framework card from the Apps display */
+[data-app="frappe"],
+[data-app-name="frappe"],
+.app-item[data-name="frappe"],
+.desktop-icon[data-name="Frappe"] {
+	display: none !important;
+}
